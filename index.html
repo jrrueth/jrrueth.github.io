@@ -272,6 +272,38 @@
             transition: none !important;
           }
         }
+    
+        /* Patent of the Day */
+        #home-page .navigation a:nth-child(5) { animation-delay: .5s; }
+        #patents-page .mast { border-bottom: 1px solid #d8d8ce; padding-bottom: 1.25rem; }
+        #patents-page .eyebrow { color: #54625c; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+        #patents-page .mast h2 { text-align: left; font: 500 clamp(1.8rem, 5vw, 2.7rem)/1.15 Georgia, serif; color: #203d36; margin: .35rem 0; }
+        #patents-page .intro, #patents-page .inventor, #patents-page .issue { color: #54625c; }
+        #patents-page .feature { padding: 1.5rem 0; }
+        #patents-page .feature p { font: inherit; margin: 0 0 1rem; }
+        #patents-page .feature h2 { text-align: left; font: 500 clamp(1.6rem, 4vw, 2.2rem)/1.2 Georgia, serif; color: #203d36; margin: .8rem 0 .35rem; }
+        #patents-page .meta { display:flex; flex-wrap:wrap; align-items:center; gap: .6rem; color:#54625c; font-size:.85rem; }
+        #patents-page .tag { background:#e4ede7; color:#234f45; padding:.2rem .65rem; border-radius:20px; font-weight:600; }
+        #patents-page .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem; align-items:start; }
+        #patents-page .drawing { border:1px solid #d8d8ce; border-radius:8px; overflow:hidden; background:#f3f2ed; }
+        #patents-page .drawing a { display:block; background:white; padding:.65rem; }
+        #patents-page .drawing img { display:block; width:100%; height:320px; object-fit:contain; }
+        #patents-page figcaption { padding:.65rem; font-size:.8rem; color:#54625c; }
+        #patents-page .copy h3 { color:#234f45; font-size:1rem; margin-bottom:.35rem; }
+        #patents-page .source { display:inline-block; background:#28594e; color:white; padding:.65rem 1rem; border-radius:24px; text-decoration:none; font-weight:600; }
+        #patents-page .controls { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; border-top:1px solid #d8d8ce; padding:1rem 0; }
+        #patents-page .controls button { background:#fffefa; border:1px solid #b8c8bd; color:#234f45; padding:.55rem .8rem; border-radius:6px; font:inherit; cursor:pointer; }
+        #patents-page .controls button:disabled { opacity:.45; cursor:default; }
+        #patents-page .controls .today { background:#e4ede7; }
+        #patents-page .archive { border-top:1px solid #d8d8ce; padding-top:1rem; }
+        #patents-page .archive summary { font:600 1rem/1.5 inherit; font-family:inherit; font-size:1rem; font-weight:600; }
+        #patents-page .archive ul { list-style:none; padding:0; }
+        #patents-page .archive li { display:flex; justify-content:space-between; gap:1rem; padding:.6rem 0; border-bottom:1px solid #e5e5dc; }
+        #patents-page .archive small, #patents-page .note { color:#54625c; font-size:.8rem; }
+        #patents-page .note { margin-top:1rem; }
+        #patents-page .fallback { padding:2rem 1rem; text-align:center; color:#54625c; }
+        #patents-page .hidden { display:none!important; }
+        @media(max-width:600px) { #patents-page .layout { grid-template-columns:1fr; } #patents-page .drawing img { height:280px; } }
     </style>
 </head>
 <body>
@@ -332,7 +364,26 @@
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('fish'); return false;">Fish I've Caught</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('song'); return false;">Meaning of Life</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('outsiders'); return false;">The Outsiders</a>
+                <a href="#" style="text-align: center" class="nav-button" onclick="showPage('patents'); return false;">Patent of the Day</a>
             </div>
+        </div>
+
+        <div id="patents-page" class="page">
+            <button class="back-button" onclick="showPage('home')">← Back to Home</button>
+<section class="panel">
+<div class="mast"><div class="eyebrow">A little bit of invention history</div><h2>Patent of the Day</h2><p class="intro">One patent a day. Sometimes revolutionary, sometimes surprisingly ordinary.</p></div>
+<article class="feature" aria-live="polite">
+<p class="issue" id="patent-issue"></p><div class="meta"><span class="tag" id="patent-category"></span><span id="patent-number"></span><span id="patent-year"></span></div>
+<h2 id="patent-name"></h2><p class="inventor" id="patent-inventor"></p>
+<div class="layout"><figure class="drawing"><a id="patent-drawingLink" target="_blank" rel="noopener noreferrer"><img id="patent-drawing" alt="Original patent drawing"><div id="patent-fallback" class="fallback hidden">Drawing unavailable. Open the patent record to see the original figures.</div></a><figcaption>Original patent illustration • Google Patents. Select to enlarge.</figcaption></figure>
+<div class="copy"><h3>What is it?</h3><p id="patent-blurb"></p><h3>Why it matters</h3><p id="patent-importance"></p><a class="source" id="patent-source" target="_blank" rel="noopener noreferrer">Read the original patent ↗</a></div></div>
+</article>
+<nav class="controls" aria-label="Browse featured patents"><button id="patent-prev">← Previous day</button><button class="today" id="patent-today">Today</button><button id="patent-next">Next day →</button></nav>
+</section>
+<details class="archive"><summary>Explore the patent archive</summary><ul id="patent-archive"></ul></details>
+<p class="note">A curated collection of historical U.S. patents. New feature at midnight Eastern time. Illustrations are original patent figures, not modern product photographs.</p>
+<noscript><p>Enable JavaScript to view the daily feature.</p></noscript>
+
         </div>
 
         <div id="dogs-page" class="page">
@@ -432,6 +483,7 @@
             fishPage.classList.remove('active');
             songPage.classList.remove('active');
             outsidersPage.classList.remove('active');
+            document.getElementById('patents-page').classList.remove('active');
 
             if (page === 'home') {
                 homePage.style.display = 'block';
@@ -441,10 +493,60 @@
                 fishPage.classList.add('active');
             } else if (page === 'song') {
                 songPage.classList.add('active');
+            } else if (page === 'patents') {
+                document.getElementById('patents-page').classList.add('active');
             } else if (page === 'outsiders') {
                 outsidersPage.classList.add('active');
             }
         }
     </script>
+<script>
+(() => {
+
+// Add new entries at the END of this list. The daily schedule uses this order.
+// Each record: [publication number, display title, inventor, grant year, category, blurb, importance, verified drawing path].
+const patents = [
+['US381968A','The AC motor','Nikola Tesla',1888,'Electrical engineering','Tesla described a motor driven by alternating currents in independent circuits, producing a magnetic field that shifts progressively around the motor.','Rotating magnetic fields became a core principle of AC motors. The same broad principle underlies much of the machinery that runs factories, pumps and everyday appliances.','f0/06/bf/0d84cdda720d45/US381968-drawings-page-1.png'],
+['US743801A','The windshield wiper','Mary Anderson',1903,'Automotive','A driver could operate a lever from inside a vehicle to sweep a cleaning blade across the exterior of the window.','A simple mechanical solution to bad visibility became an essential feature of safe driving. It is a reminder that useful inventions do not have to be complicated.','96/fd/53/9f72774c519b4a/US743801-drawings-page-1.png'],
+['US2612994A','The barcode','Norman Joseph Woodland and Bernard Silver',1952,'Computing','The inventors proposed using patterns of contrasting markings to identify objects automatically. Their drawings include a circular, bullseye-style code.','Machine-readable identification transformed retail checkout and inventory management. Modern barcodes and other optical codes reflect the broader idea of letting machines read information from printed patterns.','f0/7d/66/ce57489eab93a7/US2612994-drawings-page-1.png'],
+['US821393A','The Wright flying machine','Orville Wright and Wilbur Wright',1906,'Aviation','This patent describes controlling a flying machine by altering the angles of portions of its wings, together with a rudder arrangement.','The Wrights recognized that controlled flight required more than lift and propulsion. Their work helped establish the importance of reliable control around an aircraft’s axes.','2b/3e/91/1d1e9a921e898b/US821393-drawings-page-1.png'],
+['US139121A','The riveted blue jeans','Jacob W. Davis (assigned to himself and Levi Strauss & Co.)',1873,'Everyday inventions','Metal rivets reinforce the ends of pocket openings, where repeated pulling and pressure can otherwise tear the stitching.','The humble rivet helped make work trousers more durable. The design became a familiar feature of jeans, showing how a narrow improvement can have a lasting commercial impact.','22/ad/f7/e44f575cd0491e/US139121-drawings-page-1.png'],
+['US2292387A','Frequency-hopping communication','Hedy Kiesler Markey (Hedy Lamarr) and George Antheil',1942,'Communications','The patent proposes changing a radio signal’s frequency according to synchronized patterns, using a mechanism inspired by perforated musical rolls.','Changing frequencies can make communications harder to disrupt. Frequency hopping later became important in wireless engineering, although this patent is not a patent on Wi-Fi itself.','63/39/67/289ecc3dc105fe/US2292387-drawings-page-2.png'],
+['US3043625A','The three-point seat belt','Nils Ivar Bohlin',1962,'Automotive','Bohlin’s arrangement combines a diagonal chest strap and a hip strap, secured to the vehicle at three points, with a detachable connection.','The design restrains both the torso and hips while remaining practical to fasten. Three-point belts became a central element of modern passenger-vehicle safety.','b0/f4/0e/a3088eb597b168/US3043625-drawings-page-1.png'],
+['US223898A','The incandescent electric lamp','Thomas Alva Edison',1880,'Electrical engineering','Edison described an electric lamp using a high-resistance carbon filament enclosed in an evacuated glass bulb.','This was a significant improvement in practical incandescent lighting, helping make electric illumination suitable for widespread use. It was not the first electric light ever invented.','de/e5/e3/a31bad310e663f/US223898-drawings-page-1.png'],
+['US1475024A','The traffic signal','Garrett A. Morgan',1923,'Transportation','Morgan designed a manually operated traffic signal with an intermediate position that stopped traffic in every direction before releasing another direction.','An all-stop interval gives vehicles a chance to clear an intersection. That safety principle remains relevant in modern traffic-signal timing.','0e/c2/c6/3644ad95f29f68/US1475024-drawings-page-1.png'],
+['US2524035A','The point-contact transistor','John Bardeen and Walter H. Brattain',1950,'Electronics','This patent describes a semiconductor circuit element with three electrodes that can control and amplify electrical signals.','The transistor made solid-state amplification possible and helped displace bulky vacuum tubes. It laid foundations for modern electronics and digital computing.','4f/8d/97/845fab01961c6d/US2524035-drawings-page-1.png'],
+['US157124A','Barbed wire','Joseph F. Glidden',1874,'Agriculture','Glidden’s fence uses a pair of twisted wire strands to secure pointed metal spurs in place.','Barbed wire made long stretches of livestock fencing cheaper and easier to install, reshaping land use and agriculture across the American West, with profound consequences for existing communities and open-range practices.','ab/d8/2f/90b4d1b73f8a63/US157124-drawings-page-1.png'],
+['US174465A','The telephone','Alexander Graham Bell',1876,'Communications','Bell describes electrical communication using undulating currents corresponding to sound vibrations, including the transmission of vocal sounds.','Transmitting speech electrically changed how people communicated over distance. This patent was a major milestone in telephone development, which involved multiple inventors and competing approaches.','6d/64/fc/c9f334719c07c9/US174465-drawings-page-2.png'],
+['US116842A','The paper bag machine','Margaret E. Knight',1871,'Everyday inventions','Knight’s machine mechanizes the folding and forming of flat-bottomed paper bags, using a sequence of moving components to shape the paper.','A flat-bottomed bag can stand upright and hold goods conveniently. Mechanizing production made this familiar form of packaging much more practical to manufacture.','cb/fd/ed/b5783ac87303a9/US116842-drawings-page-3.png'],
+['US3138743A','The integrated circuit','Jack S. Kilby',1964,'Electronics','Kilby describes miniaturized circuits in which multiple circuit elements are formed in a body of semiconductor material.','Integrating circuit elements into a compact structure reduced the need for individual components and connections, an essential step toward modern microelectronics.','22/f5/9c/79d81a374965c9/US3138743-drawings-page-1.png'],
+['US2981877A','The planar integrated circuit','Robert N. Noyce',1961,'Electronics','Noyce describes semiconductor devices with conductive leads formed over an insulating surface layer, providing a practical way to connect components.','This approach helped establish a manufacturing architecture for monolithic integrated circuits. Together with other innovations, it paved the way for increasingly complex chips.','c4/59/83/98a50d18b46362/US2981877-drawings-page-1.png']
+];
+const DAY=86400000, START=Date.UTC(2026,11,8)/DAY;
+const eastern = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'});
+const fmt = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function currentDay(){const parts=Object.fromEntries(eastern.formatToParts(new Date()).map(p=>[p.type,p.value]));return Date.UTC(+parts.year,+parts.month-1,+parts.day)/DAY;}
+function indexFor(day){return ((day-START)%patents.length+patents.length)%patents.length;}
+function sourceFor(p){return 'https://patents.google.com/patent/'+p[0]+'/en';}
+function dayKey(d){return new Date(d*DAY).toISOString().slice(0,10);}
+function parseDay(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return null;let d=Date.parse(s+'T00:00:00Z')/DAY;return Number.isFinite(d)&&dayKey(d)===s?d:null;}
+const $=id=>document.getElementById('patent-'+id);
+let todayDay=currentDay();
+const requested=null;
+let selected=requested===null?todayDay:Math.min(todayDay,Math.max(START,requested));
+const imageBase='https://patentimages.storage.googleapis.com/';
+function render(){const p=patents[indexFor(selected)],record=sourceFor(p),picture=imageBase+p[7];
+ $('issue').textContent=(selected===todayDay?'Today • ':'')+fmt.format(new Date(selected*DAY));
+ $('category').textContent=p[4];$('number').textContent='U.S. Patent '+p[0].replace(/^US|A$/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');$('year').textContent='Granted '+p[3];$('name').textContent=p[1];$('inventor').textContent=p[2];$('blurb').textContent=p[5];$('importance').textContent=p[6];$('source').href=record;
+ const img=$('drawing');img.classList.remove('hidden');$('fallback').classList.add('hidden');$('drawingLink').href=picture;img.alt='Original patent drawing for '+p[1];img.onerror=()=>{img.classList.add('hidden');$('fallback').classList.remove('hidden');$('drawingLink').href=record;};img.src=picture;
+ $('prev').disabled=selected<=START;$('next').disabled=selected>=todayDay;$('today').disabled=selected===todayDay;
+}
+function show(d){selected=Math.max(START,Math.min(todayDay,d));render();}
+function archive(){const list=$('archive');list.replaceChildren();const earliest=Math.max(START,todayDay-patents.length+1);for(let d=todayDay;d>=earliest;d--){const p=patents[indexFor(d)],li=document.createElement('li'),a=document.createElement('a'),date=document.createElement('small');a.href='#patents-page';a.textContent=p[1];a.addEventListener('click',e=>{e.preventDefault();show(d);window.scrollTo(0,0);});date.textContent=dayKey(d);li.append(a,date);list.append(li);}}
+$('prev').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1);$('today').onclick=()=>show(todayDay);render();archive();
+setInterval(()=>{const d=currentDay();if(d!==todayDay){const wasToday=selected===todayDay;todayDay=d;if(wasToday)show(d);else render();archive();}},30000);
+
+})();
+</script>
 </body>
 </html>
