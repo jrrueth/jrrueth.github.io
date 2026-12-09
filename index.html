@@ -284,6 +284,16 @@
         .illini-photos figcaption { font-size:.84rem;margin:.45rem 0; }
         @media(max-width:540px){.illini-photos{grid-template-columns:1fr}.illini-era{grid-template-columns:1fr;gap:.25rem}.illini-stats{gap:.6rem}}
     .march-table{width:100%;border-collapse:collapse;margin:1rem 0 .5rem;font-variant-numeric:tabular-nums}.march-table th,.march-table td{text-align:left;padding:.6rem;border-bottom:1px solid #ccd3d3}.march-table thead{background:#122c49;color:white}.march-cover{display:grid;grid-template-columns:minmax(0,40%) 1fr;align-items:center;gap:1.4rem;margin:2rem 0;background:#f3f2ed;padding:1rem}.march-cover img{display:block;width:100%}.march-cover h3{font:600 1.7rem Georgia,serif}.march-cover p{margin:.55rem 0}.march-cover small{letter-spacing:.12em}.march-cover a,.illini-photos a{overflow-wrap:anywhere}@media(max-width:520px){.march-cover{grid-template-columns:1fr}.march-cover img{max-height:370px;object-fit:contain}.march-table th,.march-table td{padding:.45rem}}
+
+        /* ---- The Cast (Outsiders page) ---- */
+        .cast { margin-top: 40px; text-align: left; }
+        .cast h3 { font: 500 1.8em/1.2 Georgia, serif; color: #203d36; margin-bottom: 20px; }
+        .cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+        .cast-card { margin: 0; background: #f3f2ed; border: 1px solid #d8d8ce; border-radius: 10px; }
+        .cast-card figcaption { padding: 16px; }
+        .cast-card b { display: block; font: 600 1.1rem/1.3 Georgia, serif; color: #203d36; }
+        .cast-card figcaption > span { display: block; font-size: .9rem; color: #54625c; margin: .4rem 0 .6rem; }
+        .played-by { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #28594e; font-weight: 700; }
     </style>
 </head>
 <body>
@@ -477,6 +487,43 @@
                 </iframe>
                 <p style="text-align: center">Stay Gold Ponyboy</p>
             </div>
+            <section class="cast" aria-labelledby="cast-title">
+                <h3 id="cast-title">The Cast</h3>
+                <div class="cast-grid">
+                    <figure class="cast-card">
+                        <figcaption><b>Ponyboy Curtis</b><span>The 14-year-old narrator who loves movies and sunsets.</span>
+                        <small class="played-by">Played by Ben Mulcrone</small></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Sodapop Curtis</b><span>The charming middle brother who keeps everyone smiling.</span>
+                        <small class="played-by">Played by Brian Vance</small></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Darry Curtis</b><span>The eldest brother who works hard and keeps the family going.</span>
+                        <small class="played-by">Played by Matt Byrne</small></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Johnny Cade</b><span>The quiet, loyal friend who has seen too much.</span>
+                        <small class="played-by">Played by Jack Rueth</small></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Dr. Robinson</b><span>The doctor who treats Johnny and Ponyboy after the church fire.</span>
+                        <small class="played-by">Played by Jim Dunbar</small></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Dallas Winston</b><span>A tough, restless fighter who has been through reform school.</span></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Two-Bit Mathews</b><span>The wisecracking joker who never misses a laugh.</span></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Steve Randle</b><span>Sodapop’s best friend and a fierce Greaser.</span></figcaption>
+                    </figure>
+                    <figure class="cast-card">
+                        <figcaption><b>Cherry Valance</b><span>A Soc who surprises Ponyboy with her kindness.</span></figcaption>
+                    </figure>
+                </div>
+            </section>
         </div>
 
         <div id="games-page" class="page">
