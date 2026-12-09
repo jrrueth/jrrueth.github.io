@@ -517,11 +517,71 @@
                 font-weight: inherit;
             }
         }
+    
+    /* ---- 1998 mode: scoped to the root; all current content remains intact ---- */
+    #retro-toolbar { max-width:800px; margin:0 auto; display:flex; justify-content:flex-end; padding:16px 20px 0; }
+    #retro-toggle { cursor:pointer; font:600 .86rem system-ui,sans-serif; color:#235d50; background:#fffefa; border:1px solid #b8c8bd; border-radius:24px; padding:.55rem .95rem; }
+    #retro-toggle:hover { background:#e4ede7; }
+    .retro-only { display:none; }
+    html.retro98 body { color:#ffff00; background-color:#00002b; background-image:radial-gradient(1px 1px at 13px 17px,#fff 99%,transparent),radial-gradient(1px 1px at 41px 57px,#a8bfff 99%,transparent),radial-gradient(2px 2px at 76px 31px,#fff 60%,transparent); background-size:97px 83px,121px 109px,167px 147px; font-family:'Times New Roman',serif; }
+    html.retro98 .container { max-width:900px; padding-top:12px; }
+    html.retro98 #retro-toolbar { max-width:900px; }
+    html.retro98 .retro-only { display:block; }
+    html.retro98 #retro-toggle, html.retro98 button, html.retro98 .launch-btn, html.retro98 .pdf-btn, html.retro98 #patents-page .controls button { font: bold 14px Arial,sans-serif; color:#000; background:#c0c0c0; border:3px outset #eee; border-radius:0; box-shadow:none; }
+    html.retro98 button:active { border-style:inset; }
+    html.retro98 #retro-toggle:focus-visible, html.retro98 a:focus-visible, html.retro98 button:focus-visible { outline:3px dashed #ff00ff; outline-offset:3px; }
+    html.retro98 header, html.retro98 .page, html.retro98 .writing { background:#000040; border:5px ridge #bfc3cf; border-radius:0; box-shadow:none; color:#ffff00; }
+    html.retro98 header { text-align:center; padding:clamp(16px,4vw,36px); }
+    html.retro98 h1 { font:bold clamp(2rem,7vw,4rem)/1.1 'Comic Sans MS','Times New Roman',serif; color:#ff00ff; text-shadow:3px 3px #00ffff; -webkit-text-fill-color:currentColor; }
+    html.retro98 h2, html.retro98 h3, html.retro98 summary, html.retro98 #patents-page h2, html.retro98 #patents-page h3, html.retro98 #illini-page h2, html.retro98 #illini-page h3 { color:#00ffff; font-family:'Times New Roman',serif; }
+    html.retro98 a, html.retro98 .contact-info a, html.retro98 .illini-board a { color:#00ffff; text-decoration:underline; }
+    html.retro98 a:visited { color:#ff9cff; }
+    html.retro98 .bio, html.retro98 .contact-info { color:#fff; margin-left:auto; margin-right:auto; justify-content:center; }
+    html.retro98 .navigation { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:8px; }
+    html.retro98 .nav-button { background:#000080; border:4px outset #bfc3cf; border-radius:0; padding:.8rem .4rem; font:bold 1rem 'Comic Sans MS','Times New Roman',serif; box-shadow:none; text-decoration:underline; color:#ffff00; }
+    html.retro98 .nav-button:hover { background:#800080; transform:none; }
+    html.retro98 .nav-button:before { display:none; }
+    html.retro98 .back-button { display:inline-block; background:#c0c0c0; color:#000; border:3px outset #eee; border-radius:0; font:bold 14px Arial,sans-serif; }
+    html.retro98 .gallery-item, html.retro98 .game-card, html.retro98 .cast-card, html.retro98 .writing-card, html.retro98 .march-cover, html.retro98 #patents-page .drawing { background:#11115c; border:3px ridge #bfc3cf; border-radius:0; color:#ffff00; box-shadow:none; }
+    html.retro98 .game-card:hover, html.retro98 .writing-card:hover, html.retro98 .cast-card:hover, html.retro98 .gallery-item:hover { transform:none; background:#202080; box-shadow:none; }
+    html.retro98 .gallery-item img, html.retro98 .video-container iframe { border-radius:0; }
+    html.retro98 .gallery-item p, html.retro98 .game-card p, html.retro98 .game-card small, html.retro98 .cast-card b, html.retro98 .cast-card figcaption > span, html.retro98 .played-by, html.retro98 .writing-card p, html.retro98 .writing-card small, html.retro98 .writing-intro, html.retro98 .games-intro, html.retro98 .byline, html.retro98 #patents-page .intro, html.retro98 #patents-page .inventor, html.retro98 #patents-page .issue, html.retro98 #patents-page .meta, html.retro98 #patents-page figcaption, html.retro98 #patents-page .note, html.retro98 #patents-page .archive small, html.retro98 #patents-page .fallback, html.retro98 #patents-page .eyebrow { color:#fff; }
+    html.retro98 .game-card .launch, html.retro98 #patents-page .source { background:#c0c0c0; color:#000080; border:3px outset #eee; border-radius:0; }
+    html.retro98 #patents-page .tag, html.retro98 .writing > h2 { background:#ffff00; color:#000080; border-radius:0; }
+    html.retro98 .illini-board { background:#000080; border:5px ridge #ff8800; border-radius:0; }
+    html.retro98 .illini-stat strong { color:#ffb14e; font-family:'Courier New',monospace; }
+    html.retro98 .illini-era time { color:#ffb14e; }
+    html.retro98 .march-table thead { background:#800080; }
+    html.retro98 article p:first-of-type::first-letter { float:none; font:inherit; padding:0; color:inherit; }
+    html.retro98 article blockquote { background:#000080; color:#fff; border-radius:0; }
+    html.retro98 .retro-banner { overflow:hidden; border:3px ridge silver; background:#800080; color:#ffff00; padding:6px; margin:0 0 14px; text-align:center; font:bold 16px 'Courier New',monospace; }
+    html.retro98 .retro-banner span { display:inline-block; animation:retro-scroll 12s linear infinite; white-space:nowrap; }
+    @keyframes retro-scroll { from {transform:translateX(75%)} to {transform:translateX(-75%)} }
+    html.retro98 .retro-banner:hover span, html.retro98 .retro-banner:focus-within span { animation-play-state:paused; }
+    html.retro98 .retro-footer { text-align:center; border-top:5px ridge silver; margin:25px 0; padding-top:16px; }
+    html.retro98 .retro-badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0; }
+    html.retro98 .retro-badge { display:inline-flex; flex-direction:column; justify-content:center; align-items:center; width:112px; min-height:36px; border:3px outset #ccc; background:#c0c0c0; color:#000080; font:bold 11px Arial,sans-serif; line-height:1.1; }
+    html.retro98 .retro-badge:nth-child(2) { background:#000080; color:#fff; }
+    html.retro98 .retro-badge:nth-child(3) { background:#ffff00; color:#000; }
+    html.retro98 .retro-counter { display:inline-block; background:#000; color:#00ff00; border:3px inset #bbb; padding:4px 8px; letter-spacing:3px; font:bold 19px 'Courier New',monospace; }
+    html.retro98 .retro-status { font:bold 13px 'Courier New',monospace; color:#00ff00; }
+    html.retro98 .retro-rule { height:9px; border:2px ridge #ccc; background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); margin:18px 0; }
+    @media(prefers-reduced-motion:reduce) { html.retro98 .retro-banner span { animation:none; white-space:normal; } }
+    @media(max-width:520px) { html.retro98 .retro-banner span { animation:none; white-space:normal; } html.retro98 .container { padding-left:10px; padding-right:10px; } }
     </style>
+    <script>
+        try { if (localStorage.getItem('jack-site-theme') === '1998') document.documentElement.classList.add('retro98'); } catch {}
+    </script>
 </head>
 <body>
+    <div id="retro-toolbar">
+        <button type="button" id="retro-toggle" aria-pressed="false">Enter 1998 mode</button>
+    </div>
+
     <div class="container">
         <div id="home-page">
+            <div class="retro-only retro-banner"><span>★ WELCOME TO JACK'S HOMEPAGE ★ YOU HAVE ENTERED CYBERSPACE ★</span></div>
+
             <header>
                 <h1>Jack Rueth</h1>
                 <p class="bio">I’m a law student at American University and a patent agent. Scroll down for dogs I like and fish I’ve caught.</p>
@@ -794,6 +854,18 @@
                 </article>
             </div>
         </div>
+        <footer class="retro-only retro-footer">
+            <div class="retro-rule" aria-hidden="true"></div>
+            <p class="retro-status">[ UNDER CONSTRUCTION... FOREVER ]</p>
+            <div class="retro-badges" aria-label="Retro web badges">
+                <span class="retro-badge">HTML<br>POWERED</span>
+                <span class="retro-badge">BEST VIEWED<br>ON THE WEB</span>
+                <span class="retro-badge">56K<br>INTERNET CLUB</span>
+            </div>
+            <p>You have loaded this site <span id="retro-counter" class="retro-counter">000001</span> times in this browser.</p>
+            <p><small>Local counter only • modern content, vintage presentation.</small></p>
+            <p>Thanks for surfing! <a href="#home" id="retro-home">Return to home</a></p>
+        </footer>
     </div>
 
     <script>
@@ -1075,6 +1147,32 @@ setInterval(()=>{const d=currentDay();if(d!==todayDay){const wasToday=selected==
                 observer.observe(page, { attributes: true, attributeFilter: ['class'] });
             });
         })();
+    </script>
+    <script>
+    (() => {
+        const root = document.documentElement;
+        const toggle = document.getElementById('retro-toggle');
+        const counter = document.getElementById('retro-counter');
+        let visits = 1;
+        try {
+            const previous = Number(localStorage.getItem('jack-site-local-visits'));
+            visits = Number.isSafeInteger(previous) && previous >= 0 && previous < Number.MAX_SAFE_INTEGER ? previous + 1 : 1;
+            localStorage.setItem('jack-site-local-visits', String(visits));
+        } catch {}
+        counter.textContent = String(visits).padStart(6, '0');
+        function sync() {
+            const active = root.classList.contains('retro98');
+            toggle.setAttribute('aria-pressed', String(active));
+            toggle.textContent = active ? 'Return to modern mode' : 'Enter 1998 mode';
+        }
+        toggle.addEventListener('click', () => {
+            const active = root.classList.toggle('retro98');
+            try { localStorage.setItem('jack-site-theme', active ? '1998' : 'modern'); } catch {}
+            sync();
+        });
+        document.getElementById('retro-home').addEventListener('click', () => showPage('home'));
+        sync();
+    })();
     </script>
 </body>
 </html>
