@@ -264,6 +264,25 @@
         #patents-page .fallback { padding:2rem 1rem; text-align:center; color:#54625c; }
         #patents-page .hidden { display:none!important; }
         @media(max-width:600px) { #patents-page .layout { grid-template-columns:1fr; } #patents-page .drawing img { height:280px; } }
+
+        #illini-page { color:#15283d; }
+        #illini-page h2, #illini-page h3 { text-align:left; color:inherit; }
+        .illini-board { background:#122c49; color:#fff; padding:clamp(1.2rem,5vw,3rem); border-top:7px solid #ff733a; border-radius:6px; }
+        #illini-page .illini-board h2 { font:700 clamp(2rem,6vw,4.3rem)/1.05 Georgia,serif; margin:.4rem 0 1.5rem; }
+        .illini-season,.illini-label { font:700 .78rem/1.4 system-ui; text-transform:uppercase; letter-spacing:.1em; }
+        .illini-stats,.illini-photos { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+        .illini-stat { border-top:1px solid #73869a; padding-top:.7rem; min-width:0; }
+        .illini-stat strong { display:block;color:#ff945f;font:800 clamp(2.2rem,8vw,5.6rem)/1.1 system-ui;font-variant-numeric:tabular-nums; }
+        .illini-stat small { display:block;color:#d5e0ec;font-size:.8rem; }
+        .illini-board a { color:white; }
+        .illini-sources { margin-top:1.5rem;font-size:.85rem; }
+        #illini-page .illini-heading { font:600 2rem Georgia,serif; margin:2rem 0 .8rem; }
+        .illini-era { padding:1rem 0;border-top:1px solid #c7cfd1;display:grid;grid-template-columns:6rem 1fr;gap:1rem; }
+        .illini-era time { font:bold 1.3rem Georgia,serif;color:#97390e; }
+        .illini-era h3 { font:600 1.2rem Georgia,serif;margin-bottom:.35rem; }
+        .illini-photos img { display:block;width:100%;height:auto; }
+        .illini-photos figcaption { font-size:.84rem;margin:.45rem 0; }
+        @media(max-width:540px){.illini-photos{grid-template-columns:1fr}.illini-era{grid-template-columns:1fr;gap:.25rem}.illini-stats{gap:.6rem}}
     </style>
 </head>
 <body>
@@ -320,6 +339,8 @@
                 </details>
             </section>
             <div class="navigation">
+                <a class="nav-button carroll-link" style="text-align:center" href="games/Carroll_Contracts_100(1).html" target="_blank" rel="noopener">Carroll Review ↗</a>
+                <a class="nav-button" style="text-align:center" href="#illini">Illinois Basketball</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('dogs'); return false;">Dogs I Like</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('fish'); return false;">Fish I've Caught</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('song'); return false;">Meaning of Life</a>
@@ -329,6 +350,29 @@
             </div>
         </div>
 
+
+        <section class="page" id="illini-page" aria-labelledby="illini-title">
+            <a class="back-button" href="#home">← Back to Home</a>
+            <div class="illini-board">
+                <div class="illini-season" id="illini-season">2026–27 · Men’s basketball</div>
+                <h2 id="illini-title">Illinois Fighting Illini</h2>
+                <div class="illini-stats" aria-live="polite">
+                    <div class="illini-stat"><span class="illini-label">Overall record</span><strong id="illini-record">9–1</strong><small id="record-date">As of Dec 8, 2026</small></div>
+                    <div class="illini-stat"><span class="illini-label">AP Top 25</span><strong id="illini-rank">#2</strong><small id="rank-date">Poll of Dec 7, 2026</small></div>
+                </div>
+                <div class="illini-sources">Checks ESPN every 5 minutes · <a href="https://fightingillini.com/sports/mens-basketball/schedule">Official schedule</a> · <a href="https://www.espn.com/mens-college-basketball/rankings">AP poll</a></div>
+            </div>
+            <h2 class="illini-heading">Illini basketball history</h2>
+            <div class="illini-era"><time>1942–43</time><div><h3>The Whiz Kids</h3><p>Illinois won consecutive Big Ten titles. The second team’s season ended with the regular-season finale. Three starters entered military service, and Illinois declined its NCAA tournament invitation.</p></div></div>
+<div class="illini-era"><time>1949–52</time><div><h3>Three trips to the national semifinals</h3><p>Illinois reached the Final Four in 1949, 1951 and 1952. Those teams established a postseason standard that stood for nearly four decades.</p></div></div>
+<div class="illini-era"><time>1989</time><div><h3>The Flyin’ Illini</h3><p>Lou Henson’s team went 31–5. Its run to the Final Four ended against Big Ten rival Michigan, the eventual champion.</p></div></div>
+<div class="illini-era"><time>2005</time><div><h3>The comeback in Rosemont</h3><p>Down 15 to Arizona late in the regional final, Illinois forced overtime and won 90–89. The Illini reached the national championship game and finished 37–2.</p></div></div>
+<div class="illini-era"><time>2024–26</time><div><h3>Back to the Final Four</h3><p>Brad Underwood took Illinois to the Elite Eight in 2024. Two years later, a regional-final victory over Iowa sent the Illini to their sixth Final Four and their first since 2005.</p></div></div>
+
+            <p><a href="https://fightingillini.com/sports/2021/4/30/mens-basketball-history">Illinois Athletics record book and program history</a> · <a href="https://fightingillini.com/news/2020/3/26/mens-basketball-15th-anniversary-of-the-comeback">Relive the Arizona game</a></p>
+            <h2 class="illini-heading">Inside Assembly Hall</h2>
+            <div class="illini-photos"><figure><a href="https://commons.wikimedia.org/wiki/File:Assembly-hall-02.jpg"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/81/Assembly-hall-02.jpg" alt="Assembly Hall before the Longwood game, December 2004."></a><figcaption>Assembly Hall before the Longwood game, December 2004. Photo by Gct13, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Assembly-hall-01.jpg"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/64/Assembly-hall-01.jpg" alt="Assembly Hall before the Southeast Missouri State game, December 2005."></a><figcaption>Assembly Hall before the Southeast Missouri State game, December 2005. Photo by Gct13, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure></div>
+        </section>
         <div id="patents-page" class="page">
             <button class="back-button" onclick="showPage('home')">← Back to Home</button>
 <section class="panel">
@@ -435,6 +479,11 @@
             <h2>Law School Games</h2>
             <p class="games-intro">Choose a game to launch it in its own full browser tab. Your progress saves in this browser.</p>
             <div class="game-grid">
+                <a class="game-card carroll-link" href="games/Carroll_Contracts_100(1).html" target="_blank" rel="noopener">
+                    <small>Contracts · 100 questions</small><h3>Carroll Review</h3>
+                    <p>Practice for Professor Carroll’s Contracts final.</p>
+                    <span class="launch">Open Carroll Review ↗</span>
+                </a>
                 <a class="game-card" href="games/night-court.html" target="_blank" rel="noopener">
                     <small>Civil Procedure · 200 questions</small>
                     <h3>Night Court</h3>
@@ -507,6 +556,113 @@ $('prev').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1);$(
 setInterval(()=>{const d=currentDay();if(d!==todayDay){const wasToday=selected===todayDay;todayDay=d;if(wasToday)show(d);else render();archive();}},30000);
 
 })();
+</script>
+<script>
+(() => {
+    const teamId = '356';
+    const base = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
+    const interval = 5 * 60 * 1000;
+    const el = id => document.getElementById(id);
+    let lastCheck = 0;
+    let busy = false;
+
+    function seasonYear(date) {
+        return date.getFullYear() + (date.getMonth() >= 9 ? 1 : 0);
+    }
+
+    const dateFormat = new Intl.DateTimeFormat('en-US', { month:'short', day:'numeric', year:'numeric' });
+
+    async function fetchJson(path) {
+        const response = await fetch(base + path, {
+            cache:'no-store', signal:AbortSignal.timeout(15000)
+        });
+        if (!response.ok) throw Error('Feed unavailable');
+        return response.json();
+    }
+
+    async function fetchRecord(year) {
+        const {team} = await fetchJson('/teams/' + teamId);
+        const overall = team?.record?.items?.find(item => item.type === 'total' || /^overall$/i.test(item.description));
+        if (String(team?.id) !== teamId || !/^\d+\s*-\s*\d+$/.test(overall?.summary || '')) throw Error('Missing record');
+        // Confirm the feed season before displaying the team summary.
+        const schedule = await fetchJson('/teams/' + teamId + '/schedule');
+        if (Number(schedule.season?.year) !== year) throw Error('Season unavailable');
+        const checked = dateFormat.format(new Date());
+        return {value:overall.summary.replace(/\s*-\s*/, '–'), detail:'ESPN · checked ' + checked};
+    }
+
+    async function fetchRank(year) {
+        const data = await fetchJson('/rankings');
+        const poll = data.rankings?.find(item => item.type === 'ap' || /AP Top 25|Associated Press/i.test(item.name));
+        const published = new Date(poll?.date);
+        if (!Array.isArray(poll?.ranks) || !Number.isFinite(+published) || seasonYear(published) !== year) throw Error('Missing poll');
+        const ranked = poll.ranks.filter(row => Number(row.current) >= 1 && Number(row.current) <= 25 && row.team?.id);
+        const match = ranked.find(row => String(row.team.id) === teamId);
+        if (!match && ranked.length < 25) throw Error('Incomplete poll');
+        return {value:match ? '#' + match.current : 'NR', detail:'AP poll · ' + dateFormat.format(published)};
+    }
+
+    async function updateStat(kind, year, loader, fallback) {
+        const key = 'illini-v1-' + year + '-' + kind;
+        let previous = fallback;
+        try {
+            const saved = JSON.parse(localStorage.getItem(key));
+            if (typeof saved?.value === 'string' && typeof saved.detail === 'string') previous = saved;
+        } catch {}
+        const draw = (entry, note='') => {
+            el('illini-' + kind).textContent = entry.value;
+            el(kind + '-date').textContent = entry.detail + note;
+        };
+        draw(previous);
+        try {
+            const latest = await loader(year);
+            draw(latest);
+            try { localStorage.setItem(key, JSON.stringify(latest)); } catch {}
+        } catch {
+            draw(previous, ' · Feed unavailable');
+        }
+    }
+
+    async function refresh() {
+        if (document.hidden || !el('illini-page').classList.contains('active') || busy || Date.now() - lastCheck < interval) return;
+        busy = true;
+        lastCheck = Date.now();
+        const year = seasonYear(new Date());
+        el('illini-season').textContent = (year - 1) + '–' + String(year).slice(-2) + ' · Men’s basketball';
+        const blank = {value:'—', detail:'Awaiting season data'};
+        try {
+            await Promise.all([
+                updateStat('record', year, fetchRecord, year === 2027 ? {value:'9–1', detail:'As of Dec 8, 2026'} : blank),
+                updateStat('rank', year, fetchRank, year === 2027 ? {value:'#2', detail:'Poll of Dec 7, 2026'} : blank)
+            ]);
+        } finally { busy = false; }
+    }
+
+    function route() {
+        if (location.hash === '#illini') {
+            showPage('illini');
+            refresh();
+        } else if (location.hash === '#home' || el('illini-page').classList.contains('active')) {
+            showPage('home');
+        }
+    }
+    window.addEventListener('hashchange', route);
+    document.addEventListener('visibilitychange', refresh);
+    setInterval(refresh, 15000);
+    route();
+
+    // A browser download may have added "(1)" to the attached filename.
+    async function resolveGameLink() {
+        if (!/^https?:$/.test(location.protocol)) return;
+        const links = document.querySelectorAll('.carroll-link');
+        const response = await fetch(links[0].href, {method:'HEAD'});
+        if (response.status !== 404) return;
+        const original = 'games/Carroll_Contracts_100.html';
+        if ((await fetch(original, {method:'HEAD'})).ok) links.forEach(link => link.href = original);
+    }
+    resolveGameLink().catch(() => {});
+})();
+
 </script>
 </body>
 </html>
