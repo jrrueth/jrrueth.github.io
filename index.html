@@ -311,6 +311,212 @@
         .pdf-btn { background: #3a3a3a; color: #f3f2ed; border: 1px solid #555; border-radius: 6px; padding: .45rem .8rem; font: inherit; text-decoration: none; cursor: pointer; }
         .pdf-btn:hover { background: #4a4a4a; }
         #pdf-frame { flex: 1; width: 100%; border: none; background: #2b2b2b; }
+
+        /* ---- Whimsical Card Entrances & Hover Micro-Interactions ---- */
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page.active .game-card,
+        .page.active .writing-card,
+        .page.active .cast-card,
+        .page.active .gallery-item {
+            opacity: 0;
+            animation: cardFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--card-i, 0) * 55ms);
+        }
+
+        .game-card,
+        .writing-card,
+        .cast-card,
+        .gallery-item {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.24s ease,
+                        border-color 0.24s ease,
+                        background-color 0.24s ease;
+        }
+
+        .game-card:hover,
+        .game-card:focus-visible {
+            transform: translateY(-4px) rotate(-0.6deg);
+            box-shadow: 0 10px 22px rgba(32, 61, 54, 0.12);
+        }
+
+        .game-card:nth-child(even):hover,
+        .game-card:nth-child(even):focus-visible {
+            transform: translateY(-4px) rotate(0.6deg);
+        }
+
+        .writing-card:hover,
+        .writing-card:focus-within {
+            transform: translateY(-3px);
+            border-color: #28594e;
+            box-shadow: 0 8px 20px rgba(32, 61, 54, 0.09);
+        }
+
+        .cast-card:hover {
+            transform: translateY(-3px) rotate(-0.5deg);
+            border-color: #b8c8bd;
+            box-shadow: 0 6px 16px rgba(32, 61, 54, 0.08);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px) rotate(-0.8deg);
+            box-shadow: 0 10px 22px rgba(32, 61, 54, 0.14);
+        }
+
+        .gallery-item:nth-child(even):hover {
+            transform: translateY(-4px) rotate(0.8deg);
+        }
+
+        .gallery-item img {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ---- Editorial Styling for Articles ---- */
+        .writing {
+            position: relative;
+            background: linear-gradient(180deg, #fffefa 0%, #fcfbf5 100%);
+            box-shadow: 0 4px 16px rgba(32, 61, 54, 0.04);
+        }
+
+        .writing > h2 {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem !important;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #235d50;
+            background: #e4ede7;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .writing details[open] summary {
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed #d8d8ce;
+        }
+
+        .writing .byline {
+            font-size: 0.88rem;
+            letter-spacing: 0.03em;
+            border-left: 3px solid #28594e;
+            padding-left: 0.75rem;
+        }
+
+        article p:first-of-type::first-letter {
+            float: left;
+            font-family: Georgia, serif;
+            font-size: 3.1rem;
+            line-height: 0.85;
+            padding: 0.15rem 0.5rem 0.05rem 0;
+            color: #203d36;
+            font-weight: 600;
+        }
+
+        article blockquote {
+            margin: 1.5rem 0;
+            padding: 0.9rem 1.25rem;
+            background: #f3f2ed;
+            border-left: 4px solid #245b4f;
+            border-radius: 0 8px 8px 0;
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: #203d36;
+        }
+
+        article h3 {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e5dc;
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            color: #203d36;
+        }
+
+        /* ---- Editorial Scrapbook Styling for Galleries ---- */
+        #dogs-page h2,
+        #fish-page h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(1.7rem, 4vw, 2.25rem);
+            color: #203d36;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery {
+            gap: 24px;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            background: #fffefa;
+            padding: 10px 10px 4px;
+            border: 1px solid #d8d8ce;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(32, 61, 54, 0.06);
+        }
+
+        .gallery-item img {
+            border-radius: 6px;
+        }
+
+        .gallery-item p {
+            background: transparent;
+            padding: 10px 6px 8px;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 0.92rem;
+            color: #24312d;
+            border-top: 1px dashed #e2e2d8;
+            margin-top: 8px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .page.active .game-card,
+            .page.active .writing-card,
+            .page.active .cast-card,
+            .page.active .gallery-item {
+                opacity: 1;
+                animation: none;
+            }
+
+            .game-card,
+            .writing-card,
+            .cast-card,
+            .gallery-item,
+            .gallery-item img {
+                transition: none;
+            }
+
+            .game-card:hover,
+            .writing-card:hover,
+            .cast-card:hover,
+            .gallery-item:hover,
+            .gallery-item:hover img {
+                transform: none;
+            }
+
+            article p:first-of-type::first-letter {
+                float: none;
+                font-size: inherit;
+                line-height: inherit;
+                padding: 0;
+                font-weight: inherit;
+            }
+        }
     </style>
 </head>
 <body>
@@ -842,6 +1048,33 @@ setInterval(()=>{const d=currentDay();if(d!==todayDay){const wasToday=selected==
         }
         document.getElementById('pdf-close').addEventListener('click', closePdf);
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pdfViewer.hidden) closePdf(); });
+    </script>
+    <script>
+        (() => {
+            const cardSelectors = '.game-card, .writing-card, .cast-card, .gallery-item';
+
+            function staggerCards(root = document) {
+                root.querySelectorAll('.page').forEach(page => {
+                    page.querySelectorAll(cardSelectors).forEach((card, idx) => {
+                        card.style.setProperty('--card-i', Math.min(idx, 10));
+                    });
+                });
+            }
+
+            staggerCards();
+
+            const observer = new MutationObserver(mutations => {
+                for (const m of mutations) {
+                    if (m.type === 'attributes' && m.attributeName === 'class' && m.target.classList?.contains('active')) {
+                        staggerCards(m.target);
+                    }
+                }
+            });
+
+            document.querySelectorAll('.page').forEach(page => {
+                observer.observe(page, { attributes: true, attributeFilter: ['class'] });
+            });
+        })();
     </script>
 </body>
 </html>
