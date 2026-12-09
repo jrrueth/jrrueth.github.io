@@ -294,6 +294,23 @@
         .cast-card b { display: block; font: 600 1.1rem/1.3 Georgia, serif; color: #203d36; }
         .cast-card figcaption > span { display: block; font-size: .9rem; color: #54625c; margin: .4rem 0 .6rem; }
         .played-by { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #28594e; font-weight: 700; }
+        /* ---- Writing Samples ---- */
+        .writing-intro { color: #54625c; text-align: center; margin-bottom: 24px; }
+        .writing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+        .writing-card { background: #f3f2ed; border: 1px solid #d8d8ce; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .writing-card small { color: #54625c; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; }
+        .writing-card h3 { font: 500 1.4rem/1.25 Georgia, serif; color: #203d36; }
+        .writing-card p { color: #3d4a45; font-size: .95rem; }
+        .launch-btn { margin-top: auto; align-self: flex-start; background: #28594e; color: white; border: none; border-radius: 24px; padding: .65rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; }
+        .launch-btn:hover, .launch-btn:focus-visible { background: #193f36; }
+        .pdf-viewer { position: fixed; inset: 0; z-index: 1000; background: #2b2b2b; display: flex; flex-direction: column; }
+        .pdf-viewer[hidden] { display: none; }
+        .pdf-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #1c1c1c; color: #f3f2ed; }
+        .pdf-bar > span { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pdf-bar > div { display: flex; gap: 8px; flex-shrink: 0; }
+        .pdf-btn { background: #3a3a3a; color: #f3f2ed; border: 1px solid #555; border-radius: 6px; padding: .45rem .8rem; font: inherit; text-decoration: none; cursor: pointer; }
+        .pdf-btn:hover { background: #4a4a4a; }
+        #pdf-frame { flex: 1; width: 100%; border: none; background: #2b2b2b; }
     </style>
 </head>
 <body>
@@ -356,6 +373,7 @@
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('song'); return false;">Meaning of Life</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('outsiders'); return false;">The Outsiders</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('games'); return false;">Law School Games</a>
+                <a href="#" style="text-align: center" class="nav-button" onclick="showPage('writing'); return false;">Writing Samples</a>
                 <a href="#" style="text-align: center" class="nav-button" onclick="showPage('patents'); return false;">Patent of the Day</a>
             </div>
         </div>
@@ -548,6 +566,26 @@
                     <p>Cases before Judge Crumbs. Switch between arcade rulings and exam mode.</p>
                     <span class="launch">Play Tort Court ↗</span>
                 </a>
+            </div>
+        </div>
+
+        <div id="writing-page" class="page">
+            <button class="back-button" onclick="showPage('home')">← Back to Home</button>
+            <h2>Writing Samples</h2>
+            <p class="writing-intro">Two pieces of legal writing. Each opens full screen on this site.</p>
+            <div class="writing-grid">
+                <article class="writing-card">
+                    <small>Legal Rhetoric: Research and Writing</small>
+                    <h3>Writing Sample: Closed Research</h3>
+                    <p>An objective memo on whether a twelve-foot fence built along a shared lot line is a malicious structure under Connecticut’s spite-fence statute.</p>
+                    <button type="button" class="launch-btn" data-pdf="writing/closed-research.pdf" data-title="Writing Sample: Closed Research" onclick="openPdf(this)">Open full screen</button>
+                </article>
+                <article class="writing-card">
+                    <small>Legal Research Office Memorandum</small>
+                    <h3>Legal Research Office Memorandum</h3>
+                    <p>A memo on whether a host can be civilly liable under Indiana’s Dram Shop Act after a reception with a self-service bar.</p>
+                    <button type="button" class="launch-btn" data-pdf="writing/legal-research-memo.pdf" data-title="Legal Research Office Memorandum" onclick="openPdf(this)">Open full screen</button>
+                </article>
             </div>
         </div>
     </div>
@@ -775,5 +813,35 @@ setInterval(()=>{const d=currentDay();if(d!==todayDay){const wasToday=selected==
 })();
 
 </script>
+    <div id="pdf-viewer" class="pdf-viewer" role="dialog" aria-modal="true" aria-label="Writing sample viewer" hidden>
+        <div class="pdf-bar">
+            <span id="pdf-title"></span>
+            <div>
+                <a id="pdf-download" class="pdf-btn" href="#" download>Download</a>
+                <button type="button" class="pdf-btn" id="pdf-close">Close ✕</button>
+            </div>
+        </div>
+        <iframe id="pdf-frame" title="Writing sample PDF"></iframe>
+    </div>
+    <script>
+        const pdfViewer = document.getElementById('pdf-viewer');
+        const pdfFrame = document.getElementById('pdf-frame');
+        function openPdf(button) {
+            const src = button.dataset.pdf;
+            document.getElementById('pdf-title').textContent = button.dataset.title;
+            document.getElementById('pdf-download').href = src;
+            pdfFrame.src = src;
+            pdfViewer.hidden = false;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('pdf-close').focus();
+        }
+        function closePdf() {
+            pdfFrame.src = 'about:blank';
+            pdfViewer.hidden = true;
+            document.body.style.overflow = '';
+        }
+        document.getElementById('pdf-close').addEventListener('click', closePdf);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pdfViewer.hidden) closePdf(); });
+    </script>
 </body>
 </html>
